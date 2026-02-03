@@ -1,54 +1,79 @@
-const qrcodeInput = document.getElementById("qr-code-url");
-const generateButton = document.getElementById("generate-btn");
+/* =====================================================
+   QR Code Generator + Dark Mode (Inverted QR Support)
+   ===================================================== */
+
+/* ---------- DOM ELEMENTS ---------- */
+const qrInput = document.getElementById("qr-code-url");
+const generateBtn = document.getElementById("generate-btn");
 const qrContainer = document.getElementById("qrcode");
-
-generateButton.addEventListener("click", () => {
-    const value = qrcodeInput.value.trim();
-
-    if (!value)
-    {
-        alert("Please enter text or a URL");
-        return;
-    }
-
-    // Clear previous QR code
-    qrContainer.innerHTML = "";
-
-    new QRCode(qrContainer, {
-        text: value,
-        width: 200,
-        height: 200,
-        colorDark: "#000000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-    });
-});
 const themeToggle = document.getElementById("theme-toggle");
 
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    const isDark = document.body.classList.contains("dark");
-    themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
-
-    if (currentQRText) {
-        generateQR(currentQRText);
-    }
-});
-
+/* ---------- STATE ---------- */
+// Stores the last generated QR text so we can regenerate on theme change
 let currentQRText = "";
 
-function generateQR(text) {
+/* ---------- QR CODE GENERATION ---------- */
+/**
+ * Generates a QR code based on the provided text.
+ * Automatically inverts QR colors based on theme.
+ */
+function generateQRCode(text) {
+    // Clear any existing QR code
     qrContainer.innerHTML = "";
 
-    const isDark = document.body.classList.contains("dark");
+    // Check if dark mode is active
+    const isDarkMode = document.body.classList.contains("dark");
 
+    // Create QR code with theme-aware colors
     new QRCode(qrContainer, {
         text: text,
         width: 200,
         height: 200,
-        colorDark: isDark ? "#ffffff" : "#000000",
-        colorLight: isDark ? "#121212" : "#ffffff",
+        colorDark: isDarkMode ? "#ffffff" : "#000000",
+        colorLight: isDarkMode ? "#121212" : "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
     });
 }
+
+/* ---------- GENERATE BUTTON ---------- */
+generateBtn.addEventListener("click", () => {
+    const value = qrInput.value.trim();
+
+    // Prevent empty QR generation
+    if (!value) {
+        alert("Please enter text or a URL");
+        return;
+    }
+    currentQRText = value;
+    generateQRCode(currentQRText);
+});
+
+/* ---------- THEME TOGGLE ---------- */
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    const isDarkMode = document.body.classList.contains("dark");
+
+    // Update toggle button text
+    themeToggle.textContent = isDarkMode
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+    // Regenerate QR to invert colors if QR already exists
+    if (currentQRText) {
+        generateQRCode(currentQRText);
+    }
+
+    // Persist theme preference
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+});
+
+/* ---------- LOAD SAVED THEME ---------- */
+(function loadSavedTheme() {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+})();

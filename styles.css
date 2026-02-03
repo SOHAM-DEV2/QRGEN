@@ -1,35 +1,122 @@
-.container {
-    font-family: Arial, Helvetica, sans-serif;
-    border: 2px solid #121212;
-    border-radius: 25px;
-    width: 400px;
-    padding: 30px;
-    margin: 100px auto;
-    text-align: center;
-    box-shadow: 5px 10px 18px #070707;
+/* =====================================================
+   GLOBAL THEME VARIABLES
+   ===================================================== */
+
+/* Light mode (default) */
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #000000;
+    --card-bg: #ffffff;
+    --border-color: #121212;
+    --button-bg: #eaeaea;
+    --button-hover: #dcdcdc;
 }
+
+/* Dark mode overrides */
+body.dark {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #1e1e1e;
+    --border-color: #ffffff;
+    --button-bg: #2a2a2a;
+    --button-hover: #3a3a3a;
+}
+
+/* =====================================================
+   BASE PAGE STYLES
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================================
+   MAIN CONTAINER
+   ===================================================== */
+
+.container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================
+   HEADINGS
+   ===================================================== */
+
+h1 {
+    margin-bottom: 15px;
+}
+
+/* =====================================================
+   INPUT FIELD
+   ===================================================== */
 
 #qr-code-url {
-    font-size: 18px;
-    padding: 8px;
-    width: 90%;
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
 }
 
-#generate-btn {
-    font-size: 18px;
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+button {
+    margin-top: 15px;
     padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--button-bg);
+    color: var(--text-color);
     cursor: pointer;
-    margin-top: 10px;
 }
+
+button:hover {
+    background-color: var(--button-hover);
+}
+
+/* Dark mode toggle button spacing */
+#theme-toggle {
+    margin-bottom: 15px;
+}
+
+/* =====================================================
+   QR CODE CONTAINER
+   ===================================================== */
 
 #qrcode {
-    margin-top: 20px;
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    margin-top: 25px;
 }
-#qrcode-image {
-    width: 200px;
-    height: 200px;
-    text-align: center;
+
+/* =====================================================
+   RESPONSIVE (OPTIONAL)
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+        margin-top: 60px;
+    }
 }

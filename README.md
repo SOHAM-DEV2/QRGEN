@@ -51,7 +51,7 @@ cd qr-generator
 
 Most QR generators ignore dark mode or use CSS filters that make codes hard to scan. This generator properly inverts the QR code colors, ensuring maximum scannability in any lighting condition.
 
-## 📸 Screenshots
+## 📸 Demo-View
  ##                       🌗 Light Mode vs Dark Mode
 ![mode-swap](https://github.com/user-attachments/assets/e893516d-e660-41d0-a785-b1e06d050679)
 
